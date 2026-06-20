@@ -1,0 +1,33 @@
+# Garmin Connect CN → Strava 同步配置
+
+sync:
+  # 同步最近多少天的活动，0 表示全部
+  days_back: 30
+  # 需要同步的活动类型
+  activity_types:
+    - cycling
+    - running
+    - swimming
+    - hiking
+    - walking
+    - other
+  # 是否跳过已有同名活动（根据日期+类型判断）
+  skip_duplicates: true
+  # 同步间隔（秒）
+  interval_seconds: 0
+
+garmin_cn:
+  # Garmin Connect 国内版域名
+  base_url: "https://connect.garmin.cn"
+  # 请求超时时间
+  timeout: 30
+  # 下载 FIT/GPX 文件的目录
+  download_dir: "./downloads"
+
+strava:
+  # Strava API 地址
+  base_url: "https://www.strava.com/api/v3"
+  # 上传时是否设为私有
+  private: false
+  # 活动描述模板，支持变量: {name}, {type}, {distance}, {duration}, {elevation}, {avg_hr}, {max_hr}, {calories}
+  description_template: "通过 Garmin Connect CN 同步\n距离: {distance} km | 时长: {duration} | 爬升: {elevation} m | 平均心率: {avg_hr} bpm | 消耗: {calories} kcal"
